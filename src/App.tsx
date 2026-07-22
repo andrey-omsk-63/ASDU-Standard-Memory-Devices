@@ -7,9 +7,11 @@ import { massmodeCreate, massfazCreate } from "./redux/actions";
 import Grid from "@mui/material/Grid";
 
 import MainMapGS from "./components/MainMapGs";
-import AppSocketError from "./AppSocketError";
 
 import { MasskPoint } from "./components/MapServiceFunctions";
+import ServerError from "./AppServerError";
+
+import { styleMainScreen } from "./components/MainMapStyle";
 
 import { SendSocketDispatch } from "./components/MapSocketFunctions";
 
@@ -128,9 +130,10 @@ export let Coordinates: Array<Array<number>> = []; // массив коорди�
 let flagOpen = true;
 let flagOpenWS = true;
 let homeRegion: string = "0";
-let soob = "";
 let flagInit = false;
 let flagChange = false;
+
+let notServerError = true; // не было ошибки сервера
 
 const App = () => {
   //== Piece of Redux ======================================
@@ -225,7 +228,6 @@ const App = () => {
     "W" +
     window.location.search;
 
-  const [openSetErr, setOpenSetErr] = React.useState(false);
   const [openMapInfo, setOpenMapInfo] = React.useState(false);
   const [history, setHistory] = React.useState(null);
   const [trigger, setTrigger] = React.useState(false);
@@ -245,15 +247,17 @@ const App = () => {
 
   React.useEffect(() => {
     WS.onopen = function (event: any) {
-      console.log("WS.current.onopen:", event);
+      console.log("WS.current.onopen:", notServerError, event);
     };
 
     WS.onclose = function (event: any) {
-      console.log("WS.current.onclose:", event);
+      if (!debug) notServerError = false;
+      console.log("WS.current.onclose:", notServerError, event);
     };
 
     WS.onerror = function (event: any) {
-      console.log("WS.current.onerror:", event);
+      if (!debug) notServerError = false;
+      console.log("WS.current.onerror:", notServerError, event);
     };
 
     const ActionOnPhases = (data: any) => {
@@ -405,14 +409,19 @@ const App = () => {
   }
 
   return (
-    <Grid container sx={{ height: "100vh", width: "100%", bgcolor: "#E9F5D8" }}>
-      <Grid item xs>
-        {openSetErr && <AppSocketError sErr={soob} setOpen={setOpenSetErr} />}
-        {openMapInfo && (
-          <MainMapGS trigger={trigger} history={history} trHist={trHist} />
-        )}
-      </Grid>
-    </Grid>
+    <>
+      {!notServerError ? (
+        <ServerError />
+      ) : (
+        <Grid container sx={styleMainScreen}>
+          <Grid item xs>
+            {openMapInfo && (
+              <MainMapGS trigger={trigger} history={history} trHist={trHist} />
+            )}
+          </Grid>
+        </Grid>
+      )}
+    </>
   );
 };
 
