@@ -151,7 +151,7 @@ export const CenterCoordBegin = (map: any) => {
     mapp[nomMin].points.Y,
     mapp[nomMin].points.X,
     mapp[nomMax].points.Y,
-    mapp[nomMax].points.X
+    mapp[nomMax].points.X,
   );
 };
 
@@ -198,7 +198,7 @@ export const DrawCircle = (ymaps: any, mapp: any, massCoord: any) => {
         strokeColor: "#9B59DA", // Цвет обводки
         strokeOpacity: 0.5, // Прозрачность обводки
         strokeWidth: 1, // Ширина обводки в пикселях
-      }
+      },
     );
     mapp.current.geoObjects.add(myCircle);
     circles[!i ? 0 : 1] = myCircle;
@@ -219,7 +219,7 @@ export const InformalRoutes = (ymaps: any, mapp: any, massCoord: any) => {
       referencePoints: massCoord,
       params: { viaIndexes: between },
     },
-    getMultiRouteOptions()
+    getMultiRouteOptions(),
   );
   mapp.current.geoObjects.add(multiRoute);
 };
@@ -230,7 +230,7 @@ export const FormalRoutes = (ymaps: any, mapp: any, massCoord: any) => {
     massMultiPath[i] = new ymaps.Polyline( // формальные связи
       [massCoord[i], massCoord[i + 1]],
       {},
-      getMultiRouteOptions()
+      getMultiRouteOptions(),
     );
     mapp.current.geoObjects.add(massMultiPath[i]);
   }
@@ -320,7 +320,7 @@ export const GetPointData = (
   pointBbIndex: number,
   massdk: any,
   map: any,
-  massMem: any
+  massMem: any,
 ) => {
   let cont1 = massdk[index].nameCoordinates + "<br/>";
   let cont3 = map.tflight[index].tlsost.description + "<br/>";
@@ -343,7 +343,7 @@ export const ErrorHaveVertex = (rec: any) => {
       rec.area +
       " ID " +
       rec.id +
-      ". Устройство будет проигнорировано и удалёно из плана"
+      ". Устройство будет проигнорировано и удалёно из плана",
   );
 };
 
@@ -362,7 +362,7 @@ export const getMultiRouteOptions = () => {
 export const PutItInAFrame = (
   ymaps: YMapsApi | null,
   mapp: any,
-  massCoord: Array<Array<number>>
+  massCoord: Array<Array<number>>,
 ) => {
   if (ymaps) {
     let multiRout = new ymaps.multiRouter.MultiRoute(
@@ -372,7 +372,7 @@ export const PutItInAFrame = (
         routeActiveStrokeWidth: 0, // толщина линии
         routeStrokeWidth: 0, // толщина линии альтернативного маршрута
         wayPointVisible: false,
-      }
+      },
     );
     mapp.current.geoObjects.add(multiRout);
   }
@@ -395,7 +395,7 @@ export const MakeMaskFaz = (
   map: any,
   massdk: any,
   newMode: number,
-  DEMO: boolean
+  DEMO: boolean,
 ) => {
   let maskFaz: Fazer = {
     kolOpen: 0,
@@ -541,7 +541,7 @@ export const HeadingTabl = (DEMO: boolean, map: any, newMode: number) => {
 export const InputName = (
   valuen: string,
   handleChangeName: any,
-  nameZU: string
+  nameZU: string,
 ) => {
   return (
     <Grid container sx={{ marginTop: 1 }}>
@@ -608,7 +608,7 @@ export const FooterContentToDo = (toDoMode: boolean, ToDoMode: any) => {
 export const ChangeFaza = (
   currency: any,
   currencies: any,
-  handleChangeFaza: any
+  handleChangeFaza: any,
 ) => {
   return (
     <Box component="form" sx={styleBoxFormFaza}>
@@ -638,6 +638,7 @@ export const ChangeFaza = (
 //=== MainMapGs ====================================
 export const StrokaMenuDop = (soob: string, func: any, mode: number) => {
   let dlSoob = (soob.length + 5) * 8;
+  let coler = mode === 45 ? "#782CC5" : "black";
   const styleApp01 = {
     fontSize: 14,
     marginRight: 0.3,
@@ -647,7 +648,7 @@ export const StrokaMenuDop = (soob: string, func: any, mode: number) => {
     bgcolor: "#C4EAA2", // салатовый
     border: "1px solid #d4d4d4", // серый
     borderRadius: 1,
-    color: "black",
+    color: coler,
     textTransform: "unset !important",
     paddingTop: 1.5,
     paddingBottom: 1.2,
@@ -760,8 +761,8 @@ export const InputDirect = (props: { func: any; rec: boolean }) => {
                   option.label === "● Режим Демо"
                     ? "red"
                     : option.label === "Режимы работы:"
-                    ? "blue"
-                    : "black",
+                      ? "blue"
+                      : "black",
                 cursor: option.label === "Режимы работы:" ? "none" : "pointer",
                 fontWeight: option.label === "Режимы работы:" ? 800 : 300,
               }}
@@ -778,7 +779,7 @@ export const InputDirect = (props: { func: any; rec: boolean }) => {
 export const StrokaMenuGlob = (
   func: any,
   massMemLength: number,
-  helper: boolean
+  helper: boolean,
 ) => {
   const styleApp01 = {
     fontSize: 12.9,
@@ -799,12 +800,14 @@ export const StrokaMenuGlob = (
 
 export const StrokaHelp = (soobInfo: string, mode: number) => {
   let moder = mode ? "left" : "right";
-  let dl = mode ? (mode === 2 ? 280 : 20) : 490;
+  let dl = mode ? (mode >= 2 ? 280 : 20) : 490;
+  let coler = mode === 3 ? "#782CC5" : "#E6761B"; //  сиреневый / оранж
+  coler = mode === 3 && DEMO ? "red" : coler;
 
   const styleInfoSoob = {
     width: dl,
     height: "27px",
-    color: "#E6761B", // оранж
+    color: coler,
     textAlign: moder,
     textShadow: "1px 1px 2px rgba(0,0,0,0.3)",
     fontWeight: 500,
@@ -823,7 +826,7 @@ export const MenuGl = (
   modeToDo: number,
   PressButton: any,
   helper: boolean,
-  newMode: number
+  newMode: number,
 ) => {
   let soobHelp = "Выберите перекрёстки для создания нового маршрута";
   let soobHelpFiest = "Добавьте/удалите перекрёстки для создания маршрута [";
@@ -861,6 +864,10 @@ export const MenuGl = (
                     <>{StrokaMenuDop("Удалить режим", PressButton, 41)}</>
                   )}
                   {StrokaHelp(" ", 0)}
+                  {StrokaHelp(
+                    "название режима название режима название режима",
+                    3,
+                  )}
                 </>
               )}
             </>
@@ -931,7 +938,7 @@ export const StrTablVert = (
   mode: boolean,
   xss: number,
   recLeft: string,
-  recRight: any
+  recRight: any,
 ) => {
   let coler = mode ? "black" : "#A8A8A8";
   return (
@@ -960,7 +967,7 @@ export const StrTablVert = (
 export const ShiftOptimal = (
   mode: boolean,
   ChangeOptimal: Function,
-  shift: number
+  shift: number,
 ) => {
   const styleOptimalNo = {
     marginTop: shift,
@@ -1021,7 +1028,7 @@ export const WaysInput = (
   VALUE: any,
   SetValue: Function,
   MIN: number,
-  MAX: number
+  MAX: number,
 ) => {
   let value = VALUE;
 
