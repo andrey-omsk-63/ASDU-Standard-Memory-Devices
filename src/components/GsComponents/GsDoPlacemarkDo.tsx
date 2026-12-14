@@ -49,6 +49,8 @@ const GsDoPlacemarkDo = (props: {
   let nomSvg = -1;
   let lengMem = props.massMem.length;
 
+  
+
   let statusVertex = mappp.tlsost.num;
   let clinch = CLINCH.indexOf(statusVertex) < 0 ? false : true;
   let badCode = BadCODE.indexOf(statusVertex) < 0 ? false : true;

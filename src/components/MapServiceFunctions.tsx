@@ -13,7 +13,7 @@ import { MdOpenWith } from "react-icons/md";
 import { YMapsApi } from "react-yandex-maps";
 
 import { Pointer, Fazer, debug } from "./../App";
-import { DEMO } from "./MainMapGs";
+import { DEMO, REGIME } from "./MainMapGs";
 import { GoodCODE } from "./MapConst";
 
 import { FullscreenControl, GeolocationControl } from "react-yandex-maps";
@@ -25,7 +25,10 @@ import { SendSocketGetPhases } from "./MapSocketFunctions";
 import { styleModalEnd } from "./MainMapStyle";
 import { searchControl, styleSetPK04 } from "./MainMapStyle";
 
-import { styletSelectTitle, styleSet } from "./GsComponents/GsComponentsStyle";
+import {
+  //styletSelectTitle,
+  styleSet,
+} from "./GsComponents/GsComponentsStyle";
 import { styletFaza02, styleModalMenu } from "./GsComponents/GsComponentsStyle";
 import { styleBoxFormFaza } from "./GsComponents/GsComponentsStyle";
 import { styleBoxFormName } from "./GsComponents/GsComponentsStyle";
@@ -515,7 +518,17 @@ export const HeaderTabl = () => {
   );
 };
 
-export const HeadingTabl = (DEMO: boolean, map: any, newMode: number) => {
+export const HeadingTabl = (map: any, newMode: number) => {
+  let coler = DEMO ? "red" : "#7620a2"; // красный / сиреневый
+  
+  const styletSelectTitle = {
+    fontSize: 16,
+    textAlign: "center",
+    color: coler,
+    textShadow: "2px 2px 3px rgba(0,0,0,0.3)",
+    display: "inline-block",
+  };
+
   return (
     <Grid container sx={{}}>
       <Grid item xs sx={styletSelectTitle}>
@@ -800,7 +813,9 @@ export const StrokaMenuGlob = (
 
 export const StrokaHelp = (soobInfo: string, mode: number) => {
   let moder = mode ? "left" : "right";
-  let dl = mode ? (mode >= 2 ? 280 : 20) : 490;
+  moder = mode === 3 ? "left" : moder;
+  let dl = mode ? (mode === 2 ? 280 : 20) : 490;
+  dl = mode === 3 ? 490 : dl;
   let coler = mode === 3 ? "#782CC5" : "#E6761B"; //  сиреневый / оранж
   coler = mode === 3 && DEMO ? "red" : coler;
 
@@ -834,6 +849,8 @@ export const MenuGl = (
   let soobInfo = "Подготовка к выпонению режима";
   modeToDo === 2 && (soobInfo = "Происходит выполнение режима");
   let punkt = "Редактировать имя и фазы";
+  let demo = DEMO ? " (Демо)" : "";
+  let regime = REGIME + demo;
 
   return (
     <Box sx={{ display: "flex", height: "27px" }}>
@@ -863,11 +880,8 @@ export const MenuGl = (
                   {!DEMO && (
                     <>{StrokaMenuDop("Удалить режим", PressButton, 41)}</>
                   )}
-                  {StrokaHelp(" ", 0)}
-                  {StrokaHelp(
-                    "название режима название режима название режима",
-                    3,
-                  )}
+                  {StrokaHelp(" ", 1)}
+                  {StrokaHelp(regime, 3)}
                 </>
               )}
             </>

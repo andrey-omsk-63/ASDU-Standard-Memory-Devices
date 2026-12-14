@@ -44,6 +44,7 @@ export interface Stater {
   timerId: Array<any>; // массив времени отправки команд на счётчики
   massInt: any[][]; // массив интервалов отправки команд на счётчики
   nomIllum: number; // номер нажатого светофора в таблице
+  nameRegime: string; // название режима
 }
 
 export let dateStat: Stater = {
@@ -66,6 +67,7 @@ export let dateStat: Stater = {
   timerId: [], // массив времени отправки команд на счётчики
   massInt: [], // массив интервалов отправки команд на счётчики
   nomIllum: -1, // номер нажатого светофора в таблице
+  nameRegime: '?????? ????????????', // название режима
 };
 
 export interface Pointer {

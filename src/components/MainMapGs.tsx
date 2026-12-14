@@ -29,6 +29,7 @@ import { YMapsModul, MyYandexKey } from "./MapConst";
 import { styleServisTable } from "./MainMapStyle";
 
 export let DEMO = false;
+export let REGIME = "###### ############";
 let flagOpen = false;
 let zoom = 0;
 let zoomOld = 0;
@@ -116,7 +117,7 @@ const MainMapGs = (props: {
         circls = DrawCircle(ymaps, mapp, massCoord); // нарисовать окружности в начале/конце маршрута
       }
     },
-    [typeRoute]
+    [typeRoute],
   );
 
   const ReceiveIdxGs = (mode: number) => {
@@ -441,7 +442,7 @@ const MainMapGs = (props: {
     (event) => {
       if (event.keyCode === 27 && helper && massCoord.length >= 1) StatusQuo();
     },
-    [StatusQuo]
+    [StatusQuo],
   );
 
   React.useEffect(() => {
@@ -481,7 +482,12 @@ const MainMapGs = (props: {
     zoom: zoom,
   };
 
-  const ChangeDemoSost = (mode: number) => setDemoSost(mode + demoSost); // костыль
+  const ChangeDemoSost = (mode: number) => {
+    let aa = demoSost + Math.floor(Math.random() * (100 - 1) + 1)
+    //setDemoSost(mode + demoSost); // костыль
+    setDemoSost(aa); // костыль
+    console.log('ChangeDemoSost:', aa)
+  };
 
   if (massCoord.length > 1 && needDrawCircle) {
     needDrawCircle = false;
@@ -489,6 +495,8 @@ const MainMapGs = (props: {
     circls[1] && mapp.current.geoObjects.remove(circls[1]); // стереть вторую окружность
     circls = DrawCircle(ymaps, mapp, massCoord); // нарисовать окружности в начале/конце маршрута
   }
+
+  REGIME = datestat.nameRegime; // для передачи в MapServiceFunctions
 
   return (
     <Grid container sx={{ height: "99.9vh" }}>

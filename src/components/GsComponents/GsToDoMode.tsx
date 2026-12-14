@@ -185,7 +185,7 @@ const GsToDoMode = (props: {
         }
       }
       datestat.massInt[mode] = datestat.massInt[mode].filter(function (
-        el: any
+        el: any,
       ) {
         return el !== null;
       });
@@ -260,7 +260,7 @@ const GsToDoMode = (props: {
     if (intervalFaza) {
       datestat.timerId[mode] = setInterval(() => DoTimerCount(mode), 1000);
       datestat.massInt[mode].push(
-        JSON.parse(JSON.stringify(datestat.timerId[mode]))
+        JSON.parse(JSON.stringify(datestat.timerId[mode])),
       );
       datestat.counterId[mode] = intervalFaza; // длительность фазы ДУ
       dispatch(statsaveCreate(datestat));
@@ -287,7 +287,7 @@ const GsToDoMode = (props: {
     datestat.massInt = []; // массив интервалов отправки команд на счётчики
     for (let i = 0; i < props.massMem.length; i++) {
       massfaz.push(
-        MakeMaskFaz(i, props.massMem[i], map, massdk, newMode, DEMO)
+        MakeMaskFaz(i, props.massMem[i], map, massdk, newMode, DEMO),
       );
       timerId.push(null);
       datestat.counterId.push(intervalFaza); // длительность фазы ДУ
@@ -346,11 +346,19 @@ const GsToDoMode = (props: {
     for (let i = 0; i < massfaz.length; i++) {
       let runREC = JSON.parse(JSON.stringify(massfaz[i].runRec));
       let bull = runREC === 2 || runREC === 4 ? " •" : " ";
-      let takt: number | string = massfaz[i].faza;
+
+      //let takt: number | string = massfaz[i].faza;
+      let takt: number | string = massfaz[i].fazaSist;
+
       let fazaImg: null | string = null;
-      massfaz[i].img.length >= massfaz[i].faza &&
-        (fazaImg = massfaz[i].img[massfaz[i].faza - 1]);
-      debug && (fazaImg = datestat.phSvg[massfaz[i].faza - 1]); // для отладки
+      // massfaz[i].img.length >= massfaz[i].faza &&
+      //   (fazaImg = massfaz[i].img[massfaz[i].faza - 1]);
+      massfaz[i].img.length >= massfaz[i].fazaSist &&
+        (fazaImg = massfaz[i].img[massfaz[i].fazaSist - 1]);
+
+      // debug && (fazaImg = datestat.phSvg[massfaz[i].faza - 1]); // для отладки
+      debug && (fazaImg = datestat.phSvg[massfaz[i].fazaSist - 1]); // для отладки
+
       let illum = nomIllum === i ? styleStrokaTabl01 : styleStrokaTabl02;
 
       resStr.push(
@@ -372,12 +380,13 @@ const GsToDoMode = (props: {
             {takt}
           </Grid>
           <Grid item xs={2} sx={{ paddingTop: 1.2, textAlign: "center" }}>
-            {OutputFazaImg(fazaImg, massfaz[i].faza)}
+            {/* {OutputFazaImg(fazaImg, massfaz[i].faza)} */}
+            {OutputFazaImg(fazaImg, massfaz[i].fazaSist)}
           </Grid>
           <Grid item xs sx={{ fontSize: 14 }}>
             {massfaz[i].name}
           </Grid>
-        </Grid>
+        </Grid>,
       );
     }
     return resStr;
@@ -392,7 +401,7 @@ const GsToDoMode = (props: {
     <>
       <Box sx={styleToDoMode}>
         {!toDoMode && <>{ExitCross(handleCloseSetEnd)}</>}
-        {HeadingTabl(DEMO, map, newMode)}
+        {HeadingTabl(map, newMode)}
         <Box sx={styleStrokaTabl10}>
           {HeaderTabl()}
           <Box ref={scRef} sx={{ overflowX: "auto", height: "82.5vh" }}>

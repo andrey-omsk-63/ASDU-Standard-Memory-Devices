@@ -42,9 +42,6 @@ const GsSelectMD = (props: {
     const { massmodeReducer } = state;
     return massmodeReducer.massmode;
   });
-
-  console.log("!!!!!!:", massmode);
-
   let datestat = useSelector((state: any) => {
     const { statsaveReducer } = state;
     return statsaveReducer.datestat;
@@ -89,7 +86,8 @@ const GsSelectMD = (props: {
         soobErr = "Некорректный режим. Количество светофоров = 1";
         setOpenSoobErr(true);
       } else {
-        console.log("Имя:", massmode[idx].name);
+        datestat.nameRegime = massmode[idx].name;
+        dispatch(statsaveCreate(datestat));
         nomPlan = idx;
         props.receive(idx);
         props.setOpen(false);
