@@ -67,7 +67,7 @@ export let dateStat: Stater = {
   timerId: [], // массив времени отправки команд на счётчики
   massInt: [], // массив интервалов отправки команд на счётчики
   nomIllum: -1, // номер нажатого светофора в таблице
-  nameRegime: '?????? ????????????', // название режима
+  nameRegime: "?????? ????????????", // название режима
 };
 
 export interface Pointer {
@@ -343,7 +343,7 @@ const App = () => {
           ActionOnTflight(data);
           break;
         case "phases":
-          //console.log("phases:", data, massfaz);
+          console.log("phases:", data, massfaz);
           ActionOnPhases(data);
           break;
         case "mapInfo":

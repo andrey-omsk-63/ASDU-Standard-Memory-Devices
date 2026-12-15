@@ -110,6 +110,19 @@ const GsToDoMode = (props: {
     props.funcMode(0);
     props.funcHelper(true);
     toDoMode = datestat.working = datestat.toDoMode = false; // флаг выполнение режима
+
+    if (!DEMO) {
+      let massIdevice: Array<number> = [];
+      for (let i = 0; i < massfaz.length; i++) {
+        massIdevice.push(massfaz[i].idevice);
+        if (massfaz[i].runRec === 2) {
+          SendSocketDispatch(massfaz[i].idevice, 9, 9); // КУ
+          SendSocketDispatch(massfaz[i].idevice, 4, 0); // закрытие id
+        }
+      }
+      SendSocketRoute(massIdevice, false); // закрыть маршрут
+    }
+
     massfaz = [];
     init = true;
     dispatch(massfazCreate(massfaz));
@@ -129,21 +142,25 @@ const GsToDoMode = (props: {
       !DEMO && SendSocketRoute(massIdevice, true); // открыть маршрут
       toDoMode = datestat.toDoMode = true; // флаг выполнение режима
       dispatch(statsaveCreate(datestat));
+
+      // тут нужно зпускать фазы в Демо
+
       props.funcMode(mode);
       setTrigger(!trigger);
     } else {
       // принудительное закрытие
       console.log("Принудительное закрытие!!!");
       ForcedClearInterval(); // обнуление всех интервалов и остановка всех таймеров
-      for (let i = 0; i < massfaz.length; i++) {
-        if (massfaz[i].runRec === 2) {
-          if (!DEMO) {
-            SendSocketDispatch(massfaz[i].idevice, 9, 9); // КУ
-            SendSocketDispatch(massfaz[i].idevice, 4, 0); // закрытие id
-          }
-        }
-      }
-      dispatch(massfazCreate(massfaz));
+      // for (let i = 0; i < massfaz.length; i++) {
+      //   massIdevice.push(massfaz[i].idevice);
+      //   if (massfaz[i].runRec === 2) {
+      //     if (!DEMO) {
+      //       SendSocketDispatch(massfaz[i].idevice, 9, 9); // КУ
+      //       SendSocketDispatch(massfaz[i].idevice, 4, 0); // закрытие id
+      //     }
+      //   }
+      // }
+      //dispatch(massfazCreate(massfaz));
       handleCloseSetEnd(); // закончить исполнение
     }
   };
@@ -250,7 +267,7 @@ const GsToDoMode = (props: {
       }
     } else {
       fazer.runRec = 4; // активирование
-      if (fazer.fazaSist < 0) massfaz[mode].fazaSist = massfaz[mode].faza;
+      //if (fazer.fazaSist < 0) massfaz[mode].fazaSist = massfaz[mode].faza;
       props.changeDemo(mode);
     }
     fazer.kolOpen++;
@@ -353,11 +370,12 @@ const GsToDoMode = (props: {
       let fazaImg: null | string = null;
       // massfaz[i].img.length >= massfaz[i].faza &&
       //   (fazaImg = massfaz[i].img[massfaz[i].faza - 1]);
+
       massfaz[i].img.length >= massfaz[i].fazaSist &&
         (fazaImg = massfaz[i].img[massfaz[i].fazaSist - 1]);
 
-      // debug && (fazaImg = datestat.phSvg[massfaz[i].faza - 1]); // для отладки
-      debug && (fazaImg = datestat.phSvg[massfaz[i].fazaSist - 1]); // для отладки
+      debug && (fazaImg = datestat.phSvg[massfaz[i].faza - 1]); // для отладки
+      //debug && (fazaImg = datestat.phSvg[massfaz[i].fazaSist - 1]); // для отладки
 
       let illum = nomIllum === i ? styleStrokaTabl01 : styleStrokaTabl02;
 
@@ -380,8 +398,8 @@ const GsToDoMode = (props: {
             {takt}
           </Grid>
           <Grid item xs={2} sx={{ paddingTop: 1.2, textAlign: "center" }}>
-            {/* {OutputFazaImg(fazaImg, massfaz[i].faza)} */}
-            {OutputFazaImg(fazaImg, massfaz[i].fazaSist)}
+            {OutputFazaImg(fazaImg, massfaz[i].faza)}
+            {/* {OutputFazaImg(fazaImg, massfaz[i].fazaSist)} */}
           </Grid>
           <Grid item xs sx={{ fontSize: 14 }}>
             {massfaz[i].name}

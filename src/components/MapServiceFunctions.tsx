@@ -407,7 +407,8 @@ export const MakeMaskFaz = (
     id: map.tflight[iDx].ID,
     coordinates: [],
     faza: map.routes[newMode].listTL[i].phase,
-    fazaSist: -1,
+    //fazaSist: -1,
+    fazaSist: map.routes[newMode].listTL[i].phase, // тут поменял
     fazaSistOld: -1,
     phases: massdk[iDx].phases,
     idevice: map.tflight[iDx].idevice,
@@ -416,8 +417,8 @@ export const MakeMaskFaz = (
     img: [],
     busy: false, // светофор занят/не занят другим пользователем
   };
-  if (debug) maskFaz.fazaSist = 1;
-  if (DEMO) maskFaz.fazaSist = maskFaz.faza;
+  //if (debug) maskFaz.fazaSist = 1;
+  //if (DEMO) maskFaz.fazaSist = maskFaz.faza;
   maskFaz.coordinates[0] = map.tflight[iDx].points.Y;
   maskFaz.coordinates[1] = map.tflight[iDx].points.X;
   if (
@@ -509,18 +510,19 @@ const StrokaHeader = (xss: number, soob: string) => {
 
 export const HeaderTabl = () => {
   return (
-    <Grid container sx={{ bgcolor: "#B8CBB9" }}>
-      {StrokaHeader(1, "id")}
-      {StrokaHeader(3.6, "Состояние")}
-      {StrokaHeader(2.1, "Фаза")}
-      {StrokaHeader(4.5, "ДК")}
+    <Grid container sx={{ bgcolor: "#B8CBB9", fontSize: 14 }}>
+      {StrokaHeader(1.4, "id")}
+      {StrokaHeader(2.7, "Состояние")}
+      {StrokaHeader(1.6, "Фаза ТС")}
+      {StrokaHeader(1.6, "Фаза ЗУ")}
+      {StrokaHeader(3.6, "ДК")}
     </Grid>
   );
 };
 
 export const HeadingTabl = (map: any, newMode: number) => {
   let coler = DEMO ? "red" : "#7620a2"; // красный / сиреневый
-  
+
   const styletSelectTitle = {
     fontSize: 16,
     textAlign: "center",

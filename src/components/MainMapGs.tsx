@@ -486,7 +486,7 @@ const MainMapGs = (props: {
     let aa = demoSost + Math.floor(Math.random() * (100 - 1) + 1)
     //setDemoSost(mode + demoSost); // костыль
     setDemoSost(aa); // костыль
-    console.log('ChangeDemoSost:', aa)
+    //console.log('ChangeDemoSost:', aa)
   };
 
   if (massCoord.length > 1 && needDrawCircle) {

@@ -73,7 +73,8 @@ export const SendSocketRoute = (
   devicesProps: Array<number>,
   turnOnProps: boolean
 ) => {
-  //console.log("Route:", devicesProps, turnOnProps);
+  console.log("SendSocketRoute:", devicesProps, turnOnProps); 
+
   const handleSendOpen = () => {
     if (!debug) {
       if (WS.readyState === WebSocket.OPEN) {
@@ -99,7 +100,8 @@ export const SendSocketDispatch = (
   cmdd: number,
   faza: number
 ) => {
-  //console.log("Dispatch:", cmdd, faza);
+  console.log("SendSocketDispatch:",idevice, cmdd, faza);
+
   const handleSendOpen = () => {
     if (!debug) {
       if (WS.readyState === WebSocket.OPEN) {
