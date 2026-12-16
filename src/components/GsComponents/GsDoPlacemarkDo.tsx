@@ -49,8 +49,6 @@ const GsDoPlacemarkDo = (props: {
   let nomSvg = -1;
   let lengMem = props.massMem.length;
 
-  
-
   let statusVertex = mappp.tlsost.num;
   let clinch = CLINCH.indexOf(statusVertex) < 0 ? false : true;
   let badCode = BadCODE.indexOf(statusVertex) < 0 ? false : true;
@@ -148,6 +146,10 @@ const GsDoPlacemarkDo = (props: {
 
   const createChipsLayout = React.useCallback(
     (calcFunc: Function, currnum: number, rotateDeg?: number) => {
+      if (pC >= 0) {
+        console.log("777",mappp.ID);
+      }
+
       const Chips = props.ymaps?.templateLayoutFactory.createClass(
         '<div class="placemark"  ' +
           `style="background-image:url(${Hoster()}); ` +
@@ -174,7 +176,7 @@ const GsDoPlacemarkDo = (props: {
                     this.rebuild();
                   }
                 },
-                this
+                this,
               );
             }
             const options = this.getData().options,
@@ -200,11 +202,11 @@ const GsDoPlacemarkDo = (props: {
             // Зададим фигуру активной области.
             options.set("shape", circleShape);
           },
-        }
+        },
       );
       return Chips;
     },
-    [Hoster, props.ymaps?.templateLayoutFactory]
+    [Hoster, props.ymaps?.templateLayoutFactory],
   );
 
   const calculate = function (zoom: number): number {
@@ -231,6 +233,10 @@ const GsDoPlacemarkDo = (props: {
       let Hoster = hoster;
       let imger: any = "";
       let FZSIST = FAZASIST;
+
+      //if (pC >= 0) {
+      console.log("444", mappp.ID);
+      //}
 
       if (FAZASIST === 9 || !FAZASIST) {
         FZSIST = massfaz[nomInMassfaz].fazaSistOld;
@@ -263,7 +269,7 @@ const GsDoPlacemarkDo = (props: {
         iconImageOffset: [iconOffset, iconOffset],
       };
     },
-    [debug, massfaz]
+    [debug, massfaz, mappp],
   );
 
   const GetPointData = (
@@ -272,7 +278,7 @@ const GsDoPlacemarkDo = (props: {
     pointBbIndex: number,
     massdk: any,
     map: any,
-    massMem: any
+    massMem: any,
   ) => {
     let cont1 = massdk[index].nameCoordinates + "<br/>";
     let cont3 = map.tflight[index].tlsost.description + "<br/>";
@@ -290,6 +296,67 @@ const GsDoPlacemarkDo = (props: {
     };
   };
 
+  let haveImg = !fazaImg ? false : true;
+
+  // if (pC >= 0)
+  //   console.log(
+  //     "***",
+  //     mappp.ID,
+  //     FAZASIST,
+  //     //massfaz[nomInMassfaz].fazaSistOld,
+  //     //massfaz[nomInMassfaz],
+  //     typeVert,
+  //     haveImg,
+  //     clinch,
+  //     badCode,
+  //   );
+
+  if (pC >= 0) {
+    if (
+      pC >= 0 ||
+      FAZASIST <= 0 ||
+      //(FAZASIST === 9 && massfaz[nomInMassfaz].fazaSistOld < 0) ||
+      (lengMem > 2 && typeVert === 0) ||
+      (lengMem > 2 && typeVert === 2) ||
+      (lengMem > 2 && typeVert === 1 && !fazaImg) ||
+      //statusVertex === 1 ||
+      clinch ||
+      badCode
+    ) {
+      if (DEMO && datestat.toDoMode && fazaImg && typeVert === 1) {
+        console.log(
+          "111",
+          mappp.ID,
+          FAZASIST,
+          typeVert,
+          haveImg,
+          clinch,
+          badCode,
+        );
+      } else {
+        console.log(
+          "333",
+          mappp.ID,
+          FAZASIST,
+          typeVert,
+          haveImg,
+          clinch,
+          badCode,
+        );
+      }
+    } else {
+      console.log(
+        "222",
+        mappp.ID,
+        FAZASIST,
+        typeVert,
+        haveImg,
+        clinch,
+        badCode,
+      );
+    }
+  }
+
   const MemoPlacemarkDo = React.useMemo(
     () => (
       <Placemark
@@ -299,13 +366,13 @@ const GsDoPlacemarkDo = (props: {
         options={
           pC < 0 ||
           FAZASIST <= 0 ||
-          (FAZASIST === 9 && massfaz[nomInMassfaz].fazaSistOld < 0) ||
+          //(FAZASIST === 9 && massfaz[nomInMassfaz].fazaSistOld < 0) ||
           (lengMem > 2 && typeVert === 0) ||
           (lengMem > 2 && typeVert === 2) ||
           (lengMem > 2 && typeVert === 1 && !fazaImg) ||
+          //statusVertex === 1 ||
           clinch ||
-          badCode ||
-          statusVertex === 1
+          badCode
             ? DEMO && datestat.toDoMode && fazaImg && typeVert === 1
               ? GetPointOptions1(fazaImg)
               : { iconLayout: createChipsLayout(calculate, mappp.tlsost.num) }
@@ -335,9 +402,57 @@ const GsDoPlacemarkDo = (props: {
       statusVertex,
       DEMO,
       datestat.toDoMode,
-    ]
+    ],
   );
   return MemoPlacemarkDo;
 };
 
 export default GsDoPlacemarkDo;
+
+// const MemoPlacemarkDo = React.useMemo(
+//     () => (
+//       <Placemark
+//         key={id}
+//         geometry={props.coordinate}
+//         properties={GetPointData(id, pA, pB, massdk, map, props.massMem)}
+//         options={
+//           pC < 0 ||
+//           FAZASIST <= 0 ||
+//           (FAZASIST === 9 && massfaz[nomInMassfaz].fazaSistOld < 0) ||
+//           (lengMem > 2 && typeVert === 0) ||
+//           (lengMem > 2 && typeVert === 2) ||
+//           (lengMem > 2 && typeVert === 1 && !fazaImg) ||
+//           clinch ||
+//           badCode ||
+//           statusVertex === 1
+//             ? DEMO && datestat.toDoMode && fazaImg && typeVert === 1
+//               ? GetPointOptions1(fazaImg)
+//               : { iconLayout: createChipsLayout(calculate, mappp.tlsost.num) }
+//             : GetPointOptions1(fazaImg)
+//         }
+//         modules={["geoObject.addon.balloon", "geoObject.addon.hint"]}
+//         onClick={() => props.OnPlacemarkClickPoint(id)}
+//       />
+//     ),
+//     [
+//       createChipsLayout,
+//       id,
+//       mappp.tlsost.num,
+//       pA,
+//       pB,
+//       massdk,
+//       map,
+//       fazaImg,
+//       pC,
+//       props,
+//       massfaz,
+//       GetPointOptions1,
+//       lengMem,
+//       typeVert,
+//       clinch,
+//       badCode,
+//       statusVertex,
+//       DEMO,
+//       datestat.toDoMode,
+//     ]
+//   );

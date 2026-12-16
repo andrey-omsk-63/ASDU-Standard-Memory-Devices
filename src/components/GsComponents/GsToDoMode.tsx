@@ -143,7 +143,14 @@ const GsToDoMode = (props: {
       toDoMode = datestat.toDoMode = true; // флаг выполнение режима
       dispatch(statsaveCreate(datestat));
 
-      // тут нужно зпускать фазы в Демо
+      //===========================================================================
+      for (let i = 0; i < massfaz.length; i++) {
+        timerId[i] = setInterval(() => DoTimerId(i), timer);
+        massInt[i].push(timerId[i]);
+
+        console.log("Запуск таймера у", i, timerId, massInt);
+      }
+      //===========================================================================
 
       props.funcMode(mode);
       setTrigger(!trigger);
@@ -174,13 +181,13 @@ const GsToDoMode = (props: {
         return;
       }
     }
-    StopSendFaza(idx);
+    //StopSendFaza(idx);
     if (!DEMO) {
       SendSocketDispatch(massfaz[idx].idevice, 9, 9); // КУ
       SendSocketDispatch(massfaz[idx].idevice, 4, 0); // закрытие id
     }
     massfaz[idx].runRec = DEMO ? 5 : 1;
-    massfaz[idx].fazaSist = massfaz[idx].fazaSistOld = -1;
+    massfaz[idx].fazaSist = massfaz[idx].fazaSistOld = massfaz[idx].faza;
     datestat.counterId[idx] = -1;
     dispatch(statsaveCreate(datestat));
     dispatch(massfazCreate(massfaz));
@@ -230,18 +237,22 @@ const GsToDoMode = (props: {
 
   const DoTimerId = (mode: number) => {
     let fazer = massfaz[mode];
+
+    
+
     if (!DEMO) {
       fazer.runRec === 2 && SendSocketDispatch(fazer.idevice, 9, fazer.faza);
     } else {
+      //===========================================================================
       if (!fazer.runRec || fazer.runRec === 5 || fazer.runRec === 1) {
-        fazer.fazaSist = fazer.faza; // начало или финиш
+        fazer.fazaSist = fazer.fazaSist === 2 ? 1 : 2; // начало или финиш
       } else {
-        if (fazer.fazaSist < 0) {
-          massfaz[mode].fazaSist = 1;
-        } else fazer.fazaSist = fazer.fazaSist === 2 ? 1 : 2;
+        fazer.fazaSist = fazer.faza;
       }
+      console.log("DoTimerId:", mode, fazer.runRec,fazer.fazaSist);
       dispatch(massfazCreate(massfaz));
       props.changeDemo(mode);
+      //===========================================================================
     }
     for (let i = 0; i < massInt[mode].length - 1; i++) {
       if (massInt[mode][i]) {
@@ -271,8 +282,10 @@ const GsToDoMode = (props: {
       props.changeDemo(mode);
     }
     fazer.kolOpen++;
-    timerId[mode] = setInterval(() => DoTimerId(mode), timer);
-    massInt[mode].push(timerId[mode]);
+    //===========================================================================
+    //timerId[mode] = setInterval(() => DoTimerId(mode), timer);
+    //massInt[mode].push(timerId[mode]);
+    //===========================================================================
     // запуск таймеров счётчиков длительности фаз
     if (intervalFaza) {
       datestat.timerId[mode] = setInterval(() => DoTimerCount(mode), 1000);
@@ -319,6 +332,8 @@ const GsToDoMode = (props: {
     dispatch(massfazCreate(massfaz));
     dispatch(statsaveCreate(datestat));
     ClickKnop(0); // ставим на первый светофор
+
+    console.log("!!!massfaz:", massfaz);
   }
   // это для подсветки эл-та и скролла в таблице StrokaTabl
   if (datestat.nomIllum >= 0) {

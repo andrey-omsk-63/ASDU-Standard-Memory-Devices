@@ -339,11 +339,11 @@ const App = () => {
       //console.log("пришло:", data.error, allData.type, data);
       switch (allData.type) {
         case "tflight":
-          //console.log("Tflight:", data, data.tflight);
+          console.log("Tflight:", data, data.tflight);
           ActionOnTflight(data);
           break;
         case "phases":
-          console.log("phases:", data, massfaz);
+          //console.log("phases:", data, massfaz);
           ActionOnPhases(data);
           break;
         case "mapInfo":

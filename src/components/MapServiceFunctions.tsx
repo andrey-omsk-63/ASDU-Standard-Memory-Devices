@@ -12,7 +12,7 @@ import { MdOpenWith } from "react-icons/md";
 
 import { YMapsApi } from "react-yandex-maps";
 
-import { Pointer, Fazer, debug } from "./../App";
+import { Pointer, Fazer } from "./../App";
 import { DEMO, REGIME } from "./MainMapGs";
 import { GoodCODE } from "./MapConst";
 
