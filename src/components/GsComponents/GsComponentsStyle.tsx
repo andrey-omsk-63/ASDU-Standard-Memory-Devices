@@ -209,13 +209,16 @@ export const styleStrokaTakt = {
   textAlign: "right",
 };
 
-export const styleToDo01 = {
-  fontSize: 14.0,
-  paddingTop: 1.7,
-  textAlign: "right",
-  color: "#5B1080", // сиреневый
-  textShadow: "1px 1px 2px rgba(0,0,0,0.3)",
-  fontWeight: 500,
+export const styleToDo01 = (fs: number) => {
+  const styleToDo01 = {
+    fontSize: fs,
+    paddingTop: 1.7,
+    textAlign: "center",
+    color: "#5B1080", // сиреневый
+    textShadow: "1px 1px 2px rgba(0,0,0,0.3)",
+    fontWeight: 500,
+  };
+  return styleToDo01;
 };
 
 export const styleToDo02 = {

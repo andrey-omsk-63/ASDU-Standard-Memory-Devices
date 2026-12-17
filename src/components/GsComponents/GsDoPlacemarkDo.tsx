@@ -116,8 +116,8 @@ const GsDoPlacemarkDo = (props: {
       typeVert &&
       pC >= 0 &&
       FAZASIST > 0 &&
-      FAZASIST !== 9 &&
-      statusVertex !== 1
+      FAZASIST !== 9
+      // && statusVertex !== 1
     ) {
       // картинка с номером фазы
       let hostt =
@@ -140,16 +140,12 @@ const GsDoPlacemarkDo = (props: {
     DEMO,
     pC,
     typeVert,
-    statusVertex,
+    //statusVertex,
     massfaz,
   ]);
 
   const createChipsLayout = React.useCallback(
     (calcFunc: Function, currnum: number, rotateDeg?: number) => {
-      if (pC >= 0) {
-        console.log("777",mappp.ID);
-      }
-
       const Chips = props.ymaps?.templateLayoutFactory.createClass(
         '<div class="placemark"  ' +
           `style="background-image:url(${Hoster()}); ` +
@@ -296,66 +292,52 @@ const GsDoPlacemarkDo = (props: {
     };
   };
 
-  let haveImg = !fazaImg ? false : true;
-
-  // if (pC >= 0)
-  //   console.log(
-  //     "***",
-  //     mappp.ID,
-  //     FAZASIST,
-  //     //massfaz[nomInMassfaz].fazaSistOld,
-  //     //massfaz[nomInMassfaz],
-  //     typeVert,
-  //     haveImg,
-  //     clinch,
-  //     badCode,
-  //   );
-
-  if (pC >= 0) {
-    if (
-      pC >= 0 ||
-      FAZASIST <= 0 ||
-      //(FAZASIST === 9 && massfaz[nomInMassfaz].fazaSistOld < 0) ||
-      (lengMem > 2 && typeVert === 0) ||
-      (lengMem > 2 && typeVert === 2) ||
-      (lengMem > 2 && typeVert === 1 && !fazaImg) ||
-      //statusVertex === 1 ||
-      clinch ||
-      badCode
-    ) {
-      if (DEMO && datestat.toDoMode && fazaImg && typeVert === 1) {
-        console.log(
-          "111",
-          mappp.ID,
-          FAZASIST,
-          typeVert,
-          haveImg,
-          clinch,
-          badCode,
-        );
-      } else {
-        console.log(
-          "333",
-          mappp.ID,
-          FAZASIST,
-          typeVert,
-          haveImg,
-          clinch,
-          badCode,
-        );
-      }
-    } else {
-      console.log(
-        "222",
-        mappp.ID,
-        FAZASIST,
-        typeVert,
-        haveImg,
-        clinch,
-        badCode,
-      );
-    }
-  }
+  //let haveImg = !fazaImg ? false : true;
+  // if (pC >= 0) {
+  //   if (
+  //     pC >= 0 ||
+  //     FAZASIST <= 0 ||
+  //     //(FAZASIST === 9 && massfaz[nomInMassfaz].fazaSistOld < 0) ||
+  //     (lengMem > 2 && typeVert === 0) ||
+  //     (lengMem > 2 && typeVert === 2) ||
+  //     (lengMem > 2 && typeVert === 1 && !fazaImg) ||
+  //     //statusVertex === 1 ||
+  //     clinch ||
+  //     badCode
+  //   ) {
+  //     if (DEMO && datestat.toDoMode && fazaImg && typeVert === 1) {
+  //       console.log(
+  //         "111",
+  //         mappp.ID,
+  //         FAZASIST,
+  //         typeVert,
+  //         haveImg,
+  //         clinch,
+  //         badCode,
+  //       );
+  //     } else {
+  //       console.log(
+  //         "333",
+  //         mappp.ID,
+  //         FAZASIST,
+  //         typeVert,
+  //         haveImg,
+  //         clinch,
+  //         badCode,
+  //       );
+  //     }
+  //   } else {
+  //     console.log(
+  //       "222",
+  //       mappp.ID,
+  //       FAZASIST,
+  //       typeVert,
+  //       haveImg,
+  //       clinch,
+  //       badCode,
+  //     );
+  //   }
+  // }
 
   const MemoPlacemarkDo = React.useMemo(
     () => (
@@ -393,13 +375,13 @@ const GsDoPlacemarkDo = (props: {
       fazaImg,
       pC,
       props,
-      massfaz,
+      //massfaz,
       GetPointOptions1,
       lengMem,
       typeVert,
       clinch,
       badCode,
-      statusVertex,
+      //statusVertex,
       DEMO,
       datestat.toDoMode,
     ],

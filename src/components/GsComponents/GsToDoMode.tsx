@@ -142,13 +142,12 @@ const GsToDoMode = (props: {
       !DEMO && SendSocketRoute(massIdevice, true); // открыть маршрут
       toDoMode = datestat.toDoMode = true; // флаг выполнение режима
       dispatch(statsaveCreate(datestat));
-
-      //===========================================================================
+      //====== Запуск таймеров ===================================================================
       for (let i = 0; i < massfaz.length; i++) {
         timerId[i] = setInterval(() => DoTimerId(i), timer);
         massInt[i].push(timerId[i]);
 
-        console.log("Запуск таймера у", i, timerId, massInt);
+        //console.log("Запуск таймера у", i, timerId, massInt);
       }
       //===========================================================================
 
@@ -237,9 +236,6 @@ const GsToDoMode = (props: {
 
   const DoTimerId = (mode: number) => {
     let fazer = massfaz[mode];
-
-    
-
     if (!DEMO) {
       fazer.runRec === 2 && SendSocketDispatch(fazer.idevice, 9, fazer.faza);
     } else {
@@ -249,7 +245,6 @@ const GsToDoMode = (props: {
       } else {
         fazer.fazaSist = fazer.faza;
       }
-      console.log("DoTimerId:", mode, fazer.runRec,fazer.fazaSist);
       dispatch(massfazCreate(massfaz));
       props.changeDemo(mode);
       //===========================================================================
@@ -332,8 +327,6 @@ const GsToDoMode = (props: {
     dispatch(massfazCreate(massfaz));
     dispatch(statsaveCreate(datestat));
     ClickKnop(0); // ставим на первый светофор
-
-    console.log("!!!massfaz:", massfaz);
   }
   // это для подсветки эл-та и скролла в таблице StrokaTabl
   if (datestat.nomIllum >= 0) {
@@ -378,19 +371,17 @@ const GsToDoMode = (props: {
     for (let i = 0; i < massfaz.length; i++) {
       let runREC = JSON.parse(JSON.stringify(massfaz[i].runRec));
       let bull = runREC === 2 || runREC === 4 ? " •" : " ";
-
-      //let takt: number | string = massfaz[i].faza;
-      let takt: number | string = massfaz[i].fazaSist;
+      let takt: number | string = massfaz[i].fazaPt;
+      if (DEMO) takt = massfaz[i].fazaSist;
+      let fs = takt === 9 ? 10 : 14;
+      if (takt === 9) takt = "Пр.такт";
 
       let fazaImg: null | string = null;
-      // massfaz[i].img.length >= massfaz[i].faza &&
-      //   (fazaImg = massfaz[i].img[massfaz[i].faza - 1]);
 
       massfaz[i].img.length >= massfaz[i].fazaSist &&
         (fazaImg = massfaz[i].img[massfaz[i].fazaSist - 1]);
 
       debug && (fazaImg = datestat.phSvg[massfaz[i].faza - 1]); // для отладки
-      //debug && (fazaImg = datestat.phSvg[massfaz[i].fazaSist - 1]); // для отладки
 
       let illum = nomIllum === i ? styleStrokaTabl01 : styleStrokaTabl02;
 
@@ -409,7 +400,7 @@ const GsToDoMode = (props: {
           <Grid item xs={0.2} sx={styleToDo02}>
             {bull}
           </Grid>
-          <Grid item xs={1.0} sx={styleToDo01}>
+          <Grid item xs={1.4} sx={styleToDo01(fs)}>
             {takt}
           </Grid>
           <Grid item xs={2} sx={{ paddingTop: 1.2, textAlign: "center" }}>

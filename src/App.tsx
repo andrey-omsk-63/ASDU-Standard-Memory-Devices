@@ -89,6 +89,7 @@ export interface Fazer {
   id: number;
   coordinates: Array<number>;
   faza: number;
+  fazaPt: number;
   fazaSist: number;
   fazaSistOld: number;
   phases: Array<number>;
@@ -107,6 +108,7 @@ let maskFaz: Fazer = {
   id: -1, // id cветофора
   coordinates: [],
   faza: 1,
+  fazaPt: 9,
   fazaSist: -1,
   fazaSistOld: -1,
   phases: [],
@@ -268,13 +270,19 @@ const App = () => {
         for (let i = 0; i < data.phases.length; i++) {
           for (let j = 0; j < massfaz.length; j++) {
             if (massfaz[j].idevice === data.phases[i].device) {
-              let dtf = data.phases[i].phase;
+              const dtf = data.phases[i].phasetudk;
+              const dtfpt = data.phases[i].phase;
               let statusVertex = dateMapGl.tflight[massfaz[j].idx].tlsost.num;
               let clinch = CLINCH.indexOf(statusVertex) < 0 ? false : true;
               let badCode = BadCODE.indexOf(statusVertex) < 0 ? false : true;
               if (!clinch && !badCode && dateStat.toDoMode) {
-                if (dtf && massfaz[j].fazaSist !== dtf && !massfaz[j].busy) {
+                if (
+                  (massfaz[j].fazaSist !== dtf ||
+                    massfaz[j].fazaPt !== dtfpt) &&
+                  !massfaz[j].busy
+                ) {
                   massfaz[j].fazaSist = dtf;
+                  massfaz[j].fazaPt = dtfpt;
                   flagChange = true;
                 }
               }
@@ -343,7 +351,7 @@ const App = () => {
           ActionOnTflight(data);
           break;
         case "phases":
-          //console.log("phases:", data, massfaz);
+          //console.log("phases:", data);
           ActionOnPhases(data);
           break;
         case "mapInfo":

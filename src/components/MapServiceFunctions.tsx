@@ -407,7 +407,7 @@ export const MakeMaskFaz = (
     id: map.tflight[iDx].ID,
     coordinates: [],
     faza: map.routes[newMode].listTL[i].phase,
-    //fazaSist: -1,
+    fazaPt: map.routes[newMode].listTL[i].phase,
     fazaSist: map.routes[newMode].listTL[i].phase, // тут поменял
     fazaSistOld: -1,
     phases: massdk[iDx].phases,
@@ -512,9 +512,9 @@ export const HeaderTabl = () => {
   return (
     <Grid container sx={{ bgcolor: "#B8CBB9", fontSize: 14 }}>
       {StrokaHeader(1.4, "id")}
-      {StrokaHeader(2.7, "Состояние")}
-      {StrokaHeader(1.6, "Фаза ТС")}
-      {StrokaHeader(1.6, "Фаза ЗУ")}
+      {StrokaHeader(2.3, "Состояние")}
+      {StrokaHeader(2.0, "Фаза ТС")}
+      {StrokaHeader(1.8, "Фаза ЗУ")}
       {StrokaHeader(3.6, "ДК")}
     </Grid>
   );
